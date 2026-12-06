@@ -8,25 +8,49 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: linear-gradient(135deg, #1a0b2e 0%, #2d1b4e 50%, #0f2027 100%);
       color: #f5f0ff;
     }
-    .card {
-      text-align: center;
-      padding: 3rem 2.5rem;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.05);
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      padding: 1.25rem;
+      background: rgba(0,0,0,0.25);
+      position: sticky;
+      top: 0;
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      max-width: 480px;
     }
+    nav a { color: #d8ccf7; text-decoration: none; font-size: 0.95rem; }
+    nav a:hover { color: #ffffff; }
+    main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+    .hero { text-align: center; padding: 2rem 0 3rem; }
     .berry { font-size: 4rem; display: block; margin-bottom: 1rem; }
-    h1 { font-size: 2.2rem; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
-    p { color: #c9b8e8; line-height: 1.6; margin-bottom: 1.5rem; }
+    h1 { font-size: 2.4rem; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+    h2 { font-size: 1.5rem; margin-bottom: 1rem; color: #e4d9ff; }
+    section {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(10px);
+    }
+    p { color: #c9b8e8; line-height: 1.7; }
+    .btn {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.7rem 1.6rem;
+      border-radius: 999px;
+      background: rgba(167, 139, 250, 0.25);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      transition: background 0.2s;
+    }
+    .btn:hover { background: rgba(167, 139, 250, 0.45); }
     .badge {
       display: inline-block;
       padding: 0.4rem 1rem;
@@ -39,11 +63,40 @@
   </style>
 </head>
 <body>
-  <main class="card">
-    <span class="berry">🫐</span>
-    <h1>berry-site</h1>
-    <p>A fresh GitHub Pages site, ready to grow.</p>
-    <span class="badge">Deployed from main</span>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/#about">About Us</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <span class="berry">🫐</span>
+      <h1>berry-site</h1>
+      <span class="badge">Deployed from main</span>
+    </div>
+
+    <section id="about">
+      <h2>About Us</h2>
+      <p>
+        We're a small team of builders who love making things on the internet.
+        berry-site is our home base — a place to share what we're working on,
+        hear from our community, and keep everything in one spot.
+      </p>
+    </section>
+
+    <section id="forum">
+      <h2>Community Forum</h2>
+      <p>Come say hi, ask questions, and share ideas on our Google forum.</p>
+      <!-- FORUM LINK: replace the href below with your Google Forum URL -->
+      <a class="btn" href="GOOGLE_FORUM_URL_HERE" target="_blank" rel="noopener">Visit the forum →</a>
+    </section>
+
+    <section id="contact-cta">
+      <h2>Get in Touch</h2>
+      <p>Questions, feedback, or just want to chat? Head to the contact page.</p>
+      <a class="btn" href="/contact.html">Contact us →</a>
+    </section>
   </main>
 </body>
 </html>
