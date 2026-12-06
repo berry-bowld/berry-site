@@ -4,145 +4,119 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact — Berry Bowl</title>
-  <meta name="description" content="Contact Berry Bowl — reach us by email or join the community forum." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🫐</text></svg>" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta name="description" content="Contact Berry Bowl — find us, email us, or take our survey." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%236d28d9%22/></svg>" />
   <style>
     :root {
+      --purple: #4c1d95;
+      --purple-mid: #6d28d9;
+      --yellow: #f5b700;
+      --yellow-soft: #ffefc2;
+      --blue: #2563eb;
+      --ink: #1c1533;
+      --muted: #5e5675;
       --bg: #ffffff;
-      --surface: #ffffff;
-      --text: #221a3a;
-      --muted: #5f5a78;
-      --accent: #6d28d9;      /* purple — primary */
-      --accent-dark: #5b21b6;
-      --accent-soft: #f3ecfd;
-      --blue: #2563eb;        /* blue — secondary */
-      --blue-dark: #1e46c0;
-      --yellow: #f5b700;      /* yellow — highlight */
-      --yellow-soft: #fff7db;
-      --border: #e7e4f2;
-      --radius: 14px;
+      --tint: #faf8ff;
+      --border: #e9e4f4;
+      --radius: 18px;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
 
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(251, 250, 255, 0.85);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
+    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
     .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-    .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none; }
-    .logo-mark {
-      width: 30px; height: 30px; border-radius: 9px;
-      background: linear-gradient(135deg, var(--yellow) 0%, var(--accent) 60%, var(--blue) 100%);
-      display: flex; align-items: center; justify-content: center; font-size: 15px;
-    }
-    .nav-links { display: flex; gap: 28px; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 500; transition: color 0.15s; }
-    .nav-links a:hover { color: var(--text); }
-    .nav-cta {
-      background: var(--accent); color: #fff; padding: 9px 18px; border-radius: 9px;
-      text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: background 0.15s;
-    }
-    .nav-cta:hover { background: var(--accent-dark); }
+    .brand { display: flex; align-items: center; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+    .dot { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, var(--purple-mid), var(--purple)); box-shadow: 6px 4px 0 -2px var(--yellow), 12px 8px 0 -4px var(--blue); margin-right: 10px; }
+    .links { display: flex; gap: 26px; }
+    .links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; font-weight: 500; }
+    .links a:hover { color: var(--ink); }
+    .pill-btn { display: inline-block; background: var(--purple-mid); color: #fff; font-size: 0.9rem; font-weight: 600; padding: 10px 20px; border-radius: 999px; text-decoration: none; transition: background .15s; }
+    .pill-btn:hover { background: var(--purple); }
+    .pill-yellow { background: var(--yellow); color: var(--ink); }
+    .pill-yellow:hover { filter: brightness(1.05); background: var(--yellow); }
 
-    .page-head { text-align: center; padding: 72px 0 48px; }
-    .eyebrow {
-      display: inline-block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em;
-      text-transform: uppercase; color: #4c1d95; background: var(--yellow);
-      padding: 6px 14px; border-radius: 999px; margin-bottom: 20px;
-    }
-    h1 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 14px; }
-    .lead { color: var(--muted); font-size: 1.08rem; max-width: 520px; margin: 0 auto; }
+    .head { padding: 72px 0 40px; }
+    .kicker { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--purple-mid); margin-bottom: 14px; }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; }
+    .lead { color: var(--muted); font-size: 1.12rem; max-width: 52ch; margin-top: 16px; }
 
-    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding: 24px 0 64px; }
-    .channel {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 32px; text-align: center; transition: box-shadow 0.2s, transform 0.2s;
-    }
-    .channel:hover { box-shadow: 0 8px 30px rgba(109, 40, 217, 0.10); transform: translateY(-2px); }
-    .channel .icon {
-      width: 48px; height: 48px; border-radius: 12px; background: var(--yellow-soft);
-      display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 16px;
-    }
-    .channel h2 { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }
-    .channel p { color: var(--muted); font-size: 0.94rem; margin-bottom: 18px; }
-    .btn {
-      display: inline-block; padding: 11px 24px; border-radius: 10px; font-weight: 600;
-      font-size: 0.95rem; text-decoration: none; transition: all 0.15s;
-    }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-dark); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; padding-bottom: 24px; }
+    .card { background: var(--tint); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; }
+    .card h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; }
+    .hours { list-style: none; }
+    .hours li { display: flex; justify-content: space-between; font-size: 0.95rem; color: var(--muted); padding: 7px 0; border-bottom: 1px dashed var(--border); }
+    .hours li:last-child { border-bottom: none; }
+    .hours b { color: var(--ink); font-weight: 600; }
+    .survey-card { background: var(--yellow-soft); border-color: #f2dfa8; }
+    .survey-card h2 { margin-top: 2px; }
 
-    footer { border-top: 1px solid var(--border); padding: 32px 0; }
-    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    footer { border-top: 1px solid var(--border); padding: 30px 0; margin-top: 40px; }
+    .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
     footer p, footer a { color: var(--muted); font-size: 0.88rem; text-decoration: none; }
-    footer a:hover { color: var(--text); }
-    .footer-links { display: flex; gap: 20px; }
+    footer a:hover { color: var(--ink); }
+    .foot-links { display: flex; gap: 20px; }
 
-    @media (max-width: 720px) {
-      .nav-links { display: none; }
-      .page-head { padding: 48px 0 32px; }
-    }
+    @media (max-width: 780px) { .links { display: none; } }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a class="logo" href="/"><span class="logo-mark">🫐</span>Berry Bowl</a>
-      <nav class="nav-links">
-        <a href="/">Home</a>
-        <a href="/#about">About Us</a>
+  <div class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="/"><span class="dot"></span>Berry Bowl</a>
+      <nav class="links">
+        <a href="/#menu">Menu</a>
+        <a href="/#about">About</a>
         <a href="/contact.html">Contact</a>
       </nav>
-      <a class="nav-cta" href="/#forum">Join the Forum</a>
+      <a class="pill-btn pill-yellow" href="GOOGLE_FORM_URL_HERE" target="_blank" rel="noopener">Take the survey</a>
     </div>
-  </header>
+  </div>
 
   <main>
-    <div class="container">
-      <div class="page-head">
-        <span class="eyebrow">Contact</span>
-        <h1>Get in touch</h1>
-        <p class="lead">Questions, feedback, or ideas — we read everything and reply fast. Pick the channel that suits you.</p>
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">Contact</span>
+        <h1>Come get a bowl.</h1>
+        <p class="lead">Visit us, email us, or tell us what you think — the survey link is the fastest way to reach the kitchen.</p>
       </div>
 
-      <div class="contact-grid">
-        <div class="channel">
-          <div class="icon">✉️</div>
-          <h2>Email</h2>
-          <p>For anything direct and private, email is best.</p>
-          <!-- EMAIL: replace with your contact address -->
-          <a class="btn btn-primary" href="mailto:hello@berrybowld.com">hello@berrybowld.com</a>
+      <div class="grid">
+        <div class="card">
+          <h2>Visit</h2>
+          <p><!-- ADDRESS PLACEHOLDER --></p>
+          <a class="pill-btn" href="https://maps.google.com/?q=Berry+Bowl">Open in Maps</a>
         </div>
-        <div class="channel">
-          <div class="icon">💬</div>
-          <h2>Community Forum</h2>
-          <p>Fastest answers for general questions — the whole community can weigh in.</p>
-          <!-- FORUM LINK: replace href with your Google Forum URL -->
-          <a class="btn btn-primary" href="GOOGLE_FORUM_URL_HERE" target="_blank" rel="noopener">Visit the forum →</a>
+        <div class="card">
+          <h2>Hours</h2>
+          <ul class="hours">
+            <li><b>Mon – Fri</b><span>8:00 – 20:00</span></li>
+            <li><b>Saturday</b><span>9:00 – 20:00</span></li>
+            <li><b>Sunday</b><span>9:00 – 18:00</span></li>
+          </ul>
+          <p style="margin-top:14px; margin-bottom:0; font-size:0.85rem;">Placeholder hours — send real ones and I'll swap them.</p>
+        </div>
+        <div class="card">
+          <h2>Email</h2>
+          <p>Questions, catering, events — anything.</p>
+          <a class="pill-btn" href="mailto:hello@berrybowld.com">hello@berrybowld.com</a>
+        </div>
+        <div class="card survey-card">
+          <h2>Take the survey</h2>
+          <p>Two minutes on a Google Form — favorite bowls, new toppings, anything you'd change.</p>
+          <a class="pill-btn pill-yellow" href="GOOGLE_FORM_URL_HERE" target="_blank" rel="noopener">Take the survey →</a>
         </div>
       </div>
     </div>
   </main>
 
   <footer>
-    <div class="container footer-inner">
+    <div class="wrap foot">
       <p>© 2026 Berry Bowl. All rights reserved.</p>
-      <div class="footer-links">
+      <div class="foot-links">
         <a href="/">Home</a>
-        <a href="/#about">About</a>
+        <a href="/#menu">Menu</a>
         <a href="/contact.html">Contact</a>
       </div>
     </div>
