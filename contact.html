@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — berry-site</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #1a0b2e 0%, #2d1b4e 50%, #0f2027 100%);
+      color: #f5f0ff;
+    }
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      padding: 1.25rem;
+      background: rgba(0,0,0,0.25);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+    }
+    nav a { color: #d8ccf7; text-decoration: none; font-size: 0.95rem; }
+    nav a:hover { color: #ffffff; }
+    main { max-width: 640px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+    .card {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      backdrop-filter: blur(10px);
+    }
+    h1 { font-size: 2rem; margin-bottom: 1rem; letter-spacing: -0.02em; }
+    p { color: #c9b8e8; line-height: 1.7; margin-bottom: 1.25rem; }
+    .btn {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.7rem 1.6rem;
+      border-radius: 999px;
+      background: rgba(167, 139, 250, 0.25);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      transition: background 0.2s;
+    }
+    .btn:hover { background: rgba(167, 139, 250, 0.45); }
+    .forum-block { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.12); }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/#about">About Us</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+
+  <main>
+    <div class="card">
+      <span style="font-size: 3rem;">📬</span>
+      <h1>Contact Us</h1>
+      <p>Questions, feedback, or ideas? We read everything. Fastest reply is on the forum below.</p>
+
+      <!-- EMAIL: replace with your contact address -->
+      <p><a class="btn" href="mailto:hello@berrybowld.com">Email us</a></p>
+
+      <div class="forum-block">
+        <h1 style="font-size: 1.25rem;">Community Forum</h1>
+        <p>Join the Google forum to post questions and share ideas with the community.</p>
+        <!-- FORUM LINK: replace the href below with your Google Forum URL -->
+        <a class="btn" href="GOOGLE_FORUM_URL_HERE" target="_blank" rel="noopener">Visit the forum →</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
