@@ -3,77 +3,149 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact — berry-site</title>
+  <title>Contact — Berry Bowl</title>
+  <meta name="description" content="Contact Berry Bowl — reach us by email or join the community forum." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🫐</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --text: #221a3a;
+      --muted: #5f5a78;
+      --accent: #6d28d9;      /* purple — primary */
+      --accent-dark: #5b21b6;
+      --accent-soft: #f3ecfd;
+      --blue: #2563eb;        /* blue — secondary */
+      --blue-dark: #1e46c0;
+      --yellow: #f5b700;      /* yellow — highlight */
+      --yellow-soft: #fff7db;
+      --border: #e7e4f2;
+      --radius: 14px;
+    }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(135deg, #1a0b2e 0%, #2d1b4e 50%, #0f2027 100%);
-      color: #f5f0ff;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    nav {
-      display: flex;
-      gap: 1.5rem;
-      justify-content: center;
-      padding: 1.25rem;
-      background: rgba(0,0,0,0.25);
-      position: sticky;
-      top: 0;
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(251, 250, 255, 0.85);
       backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
     }
-    nav a { color: #d8ccf7; text-decoration: none; font-size: 0.95rem; }
-    nav a:hover { color: #ffffff; }
-    main { max-width: 640px; margin: 0 auto; padding: 2.5rem 1.5rem; }
-    .card {
-      text-align: center;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 20px;
-      padding: 3rem 2rem;
-      backdrop-filter: blur(10px);
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none; }
+    .logo-mark {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--yellow) 0%, var(--accent) 60%, var(--blue) 100%);
+      display: flex; align-items: center; justify-content: center; font-size: 15px;
     }
-    h1 { font-size: 2rem; margin-bottom: 1rem; letter-spacing: -0.02em; }
-    p { color: #c9b8e8; line-height: 1.7; margin-bottom: 1.25rem; }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 500; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--accent); color: #fff; padding: 9px 18px; border-radius: 9px;
+      text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: background 0.15s;
+    }
+    .nav-cta:hover { background: var(--accent-dark); }
+
+    .page-head { text-align: center; padding: 72px 0 48px; }
+    .eyebrow {
+      display: inline-block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: #4c1d95; background: var(--yellow);
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 20px;
+    }
+    h1 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 14px; }
+    .lead { color: var(--muted); font-size: 1.08rem; max-width: 520px; margin: 0 auto; }
+
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding: 24px 0 64px; }
+    .channel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 32px; text-align: center; transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .channel:hover { box-shadow: 0 8px 30px rgba(109, 40, 217, 0.10); transform: translateY(-2px); }
+    .channel .icon {
+      width: 48px; height: 48px; border-radius: 12px; background: var(--yellow-soft);
+      display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 16px;
+    }
+    .channel h2 { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }
+    .channel p { color: var(--muted); font-size: 0.94rem; margin-bottom: 18px; }
     .btn {
-      display: inline-block;
-      margin-top: 0.5rem;
-      padding: 0.7rem 1.6rem;
-      border-radius: 999px;
-      background: rgba(167, 139, 250, 0.25);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 600;
-      border: 1px solid rgba(167, 139, 250, 0.45);
-      transition: background 0.2s;
+      display: inline-block; padding: 11px 24px; border-radius: 10px; font-weight: 600;
+      font-size: 0.95rem; text-decoration: none; transition: all 0.15s;
     }
-    .btn:hover { background: rgba(167, 139, 250, 0.45); }
-    .forum-block { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.12); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+
+    footer { border-top: 1px solid var(--border); padding: 32px 0; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    footer p, footer a { color: var(--muted); font-size: 0.88rem; text-decoration: none; }
+    footer a:hover { color: var(--text); }
+    .footer-links { display: flex; gap: 20px; }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .page-head { padding: 48px 0 32px; }
+    }
   </style>
 </head>
 <body>
-  <nav>
-    <a href="/">Home</a>
-    <a href="/#about">About Us</a>
-    <a href="/contact.html">Contact</a>
-  </nav>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="/"><span class="logo-mark">🫐</span>Berry Bowl</a>
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/#about">About Us</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+      <a class="nav-cta" href="/#forum">Join the Forum</a>
+    </div>
+  </header>
 
   <main>
-    <div class="card">
-      <span style="font-size: 3rem;">📬</span>
-      <h1>Contact Us</h1>
-      <p>Questions, feedback, or ideas? We read everything. Fastest reply is on the forum below.</p>
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Contact</span>
+        <h1>Get in touch</h1>
+        <p class="lead">Questions, feedback, or ideas — we read everything and reply fast. Pick the channel that suits you.</p>
+      </div>
 
-      <!-- EMAIL: replace with your contact address -->
-      <p><a class="btn" href="mailto:hello@berrybowld.com">Email us</a></p>
-
-      <div class="forum-block">
-        <h1 style="font-size: 1.25rem;">Community Forum</h1>
-        <p>Join the Google forum to post questions and share ideas with the community.</p>
-        <!-- FORUM LINK: replace the href below with your Google Forum URL -->
-        <a class="btn" href="GOOGLE_FORUM_URL_HERE" target="_blank" rel="noopener">Visit the forum →</a>
+      <div class="contact-grid">
+        <div class="channel">
+          <div class="icon">✉️</div>
+          <h2>Email</h2>
+          <p>For anything direct and private, email is best.</p>
+          <!-- EMAIL: replace with your contact address -->
+          <a class="btn btn-primary" href="mailto:hello@berrybowld.com">hello@berrybowld.com</a>
+        </div>
+        <div class="channel">
+          <div class="icon">💬</div>
+          <h2>Community Forum</h2>
+          <p>Fastest answers for general questions — the whole community can weigh in.</p>
+          <!-- FORUM LINK: replace href with your Google Forum URL -->
+          <a class="btn btn-primary" href="GOOGLE_FORUM_URL_HERE" target="_blank" rel="noopener">Visit the forum →</a>
+        </div>
       </div>
     </div>
   </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 Berry Bowl. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/#about">About</a>
+        <a href="/contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
