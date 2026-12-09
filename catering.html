@@ -16,35 +16,22 @@
       padding: 14px 24px; background: #fff; border-bottom: 1px solid #e9e4f6;
     }
     .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 1rem; text-decoration: none; color: #201838; }
-    .dot { width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #6d28d9, #4c1d95); box-shadow: 5px 3px 0 -2px #f5b700, 10px 7px 0 -4px #2563eb; }
+    .brand img { width: 34px; height: auto; display: block; }
     .bar a.home { color: #6b6480; text-decoration: none; font-size: .9rem; }
     .bar a.home:hover { color: #201838; }
-    main { max-width: 640px; margin: 0 auto; padding: 64px 24px; text-align: center; }
-    .eyebrow { font-size: .74rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #6d28d9; }
-    h1 { font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 800; letter-spacing: -.03em; margin: 10px 0 12px; }
-    p { color: #6b6480; margin-bottom: 26px; }
-    .btn {
-      display: inline-block; background: #6d28d9; color: #fff;
-      font-size: .95rem; font-weight: 600; padding: 13px 26px;
-      border-radius: 999px; text-decoration: none; transition: background .15s;
+    .fallback {
+      text-align: center; padding: 18px; font-size: .92rem; color: #6b6480;
     }
-    .btn:hover { background: #4c1d95; }
-    .alt { margin-top: 16px; font-size: .9rem; color: #6b6480; }
-    .alt a { color: #4c1d95; font-weight: 600; }
+    .fallback a { color: #4c1d95; font-weight: 600; }
+    iframe { display: block; width: 100%; border: none; height: calc(100vh - 56px); background: #fff; }
   </style>
 </head>
 <body>
   <div class="bar">
-    <a class="brand" href="/"><img src="/img/logo.png" alt="Berry Bowld" style="width:34px;height:auto;display:block">Berry Bowld</a>
+    <a class="brand" href="/"><img src="/img/logo.png" alt="Berry Bowld">Berry Bowld</a>
     <a class="home" href="/">← Back home</a>
   </div>
-  <main>
-    <span class="eyebrow">Booking & catering</span>
-    <h1>Book us for your event.</h1>
-    <p>Parties, offices, markets, catering — tell us the date and headcount and we'll bring the bowls.</p>
-    <!-- FORM SLOT: when the booking/catering form URL exists, embed it here as an iframe like /event -->
-    <a class="btn" href="mailto:contact@berrybowld.com?subject=Booking%20or%20catering%20request">Email a booking request</a>
-    <p class="alt">or write to <a href="mailto:contact@berrybowld.com">contact@berrybowld.com</a></p>
-  </main>
+  <div class="fallback">If the form doesn't load, book directly here: <a href="https://forms.cloud.microsoft/r/xzBYUR67aM" target="_blank" rel="noopener">open booking form</a></div>
+  <iframe src="https://forms.cloud.microsoft/r/xzBYUR67aM?embedded=true" title="Berry Bowld booking and catering form"></iframe>
 </body>
 </html>
