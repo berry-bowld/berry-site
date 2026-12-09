@@ -30,35 +30,33 @@
     a { color: var(--purple-deep); }
 
     /* Hero */
-    .hero { position: relative; padding: 104px 0 64px; background: linear-gradient(180deg, #f3e6ee 0%, rgba(249,243,247,0) 92%); }
+    .hero-band { background: linear-gradient(170deg, #77b3d9 0%, #48a1d9 62%, #3f92c6 100%); }
+    .hero { position: relative; padding: 104px 0 64px; }
     .hero-inner { display: flex; align-items: center; gap: 44px; position: relative; }
     .hero-text { flex: 1; min-width: 0; }
     .hero-logo { flex: 0 0 300px; }
     .hero-logo img { width: 100%; height: auto; display: block; }
-    .blob { position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; }
-    .blob.purple { width: 360px; height: 360px; background: var(--purple); opacity: .22; top: -90px; right: -80px; }
-    .blob.blue   { width: 280px; height: 280px; background: #77b3d9;   opacity: .18; top: 60px;  right: 200px; }
-    .blob.yellow { width: 220px; height: 220px; background: #d99311; opacity: .18; top: 200px; right: -50px; }
+
     .eyebrow {
       font-size: .74rem; font-weight: 700; letter-spacing: .18em;
-      text-transform: uppercase; color: var(--purple);
+      text-transform: uppercase; color: rgba(255,255,255,.92);
     }
     h1 {
       font-size: clamp(3rem, 8vw, 4.8rem);
       font-weight: 800; letter-spacing: -.04em; line-height: 1.02;
-      margin: 12px 0 18px;
+      margin: 12px 0 18px; color: #fff;
     }
     h1 .stop { color: var(--yellow); }
     .sub { font-size: 1.15rem; color: var(--muted); max-width: 46ch; margin-bottom: 32px; }
     .cta-row { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
     .btn {
-      display: inline-block; background: var(--purple); color: #fff;
+      display: inline-block; background: #fff; color: var(--purple-deep);
       font-size: .95rem; font-weight: 600; padding: 13px 26px;
       border-radius: 999px; text-decoration: none; transition: background .15s, transform .15s;
     }
-    .btn:hover { background: var(--purple-deep); transform: translateY(-1px); }
-    .quiet-link { color: var(--muted); text-decoration: none; font-size: .95rem; }
-    .quiet-link:hover { color: var(--ink); }
+    .btn:hover { background: #f3e6ee; transform: translateY(-1px); }
+    .quiet-link { color: rgba(255,255,255,.85); text-decoration: none; font-size: .95rem; }
+    .quiet-link:hover { color: #fff; }
 
     /* Sections */
     section { padding: 34px 0; }
@@ -94,17 +92,13 @@
       .hero { padding: 72px 0 44px; }
       .hero-inner { flex-direction: column-reverse; align-items: flex-start; gap: 28px; }
       .hero-logo { flex: 0 0 auto; width: 210px; }
-      .blob.purple { right: -120px; }
-      .blob.blue { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="hero-band">
+    <div class="wrap">
     <div class="hero">
-      <div class="blob purple"></div>
-      <div class="blob blue"></div>
-      <div class="blob yellow"></div>
       <div class="hero-inner">
         <div class="hero-text">
           <span class="eyebrow">Açaí bowls · Made fresh</span>
@@ -117,6 +111,8 @@
         <div class="hero-logo"><img src="/img/logo.png" alt="Berry Bowld logo — an açaí bowl served in a banana" /></div>
       </div>
     </div>
+    </div>
+  </div>
 
     <section id="contact">
       <div class="label">Contact</div>
@@ -132,6 +128,5 @@
     <footer>
       <p>© 2026 Berry Bowld</p>
     </footer>
-  </div>
 </body>
 </html>
