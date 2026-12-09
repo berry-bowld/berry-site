@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Berry Bowld — Açaí Bowls</title>
   <meta name="description" content="Berry Bowld — açaí bowls made to order. Real fruit, house granola, no shortcuts." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%234c1d95%22/></svg>" />
+  <link rel="icon" href="/img/logo.png" type="image/png" />
   <style>
     :root {
       --ink: #201838;
@@ -30,6 +30,10 @@
 
     /* Hero */
     .hero { position: relative; padding: 104px 0 64px; }
+    .hero-inner { display: flex; align-items: center; gap: 44px; position: relative; }
+    .hero-text { flex: 1; min-width: 0; }
+    .hero-logo { flex: 0 0 300px; }
+    .hero-logo img { width: 100%; height: auto; display: block; }
     .blob { position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; }
     .blob.purple { width: 360px; height: 360px; background: var(--purple); opacity: .16; top: -90px; right: -80px; }
     .blob.blue   { width: 280px; height: 280px; background: var(--blue);   opacity: .12; top: 60px;  right: 200px; }
@@ -84,8 +88,10 @@
     footer { padding: 30px 0 60px; }
     footer p { font-size: .82rem; color: #a49fae; }
 
-    @media (max-width: 640px) {
+    @media (max-width: 760px) {
       .hero { padding: 72px 0 44px; }
+      .hero-inner { flex-direction: column-reverse; align-items: flex-start; gap: 28px; }
+      .hero-logo { flex: 0 0 auto; width: 210px; }
       .blob.purple { right: -120px; }
       .blob.blue { display: none; }
     }
@@ -97,12 +103,17 @@
       <div class="blob purple"></div>
       <div class="blob blue"></div>
       <div class="blob yellow"></div>
-      <span class="eyebrow">Açaí bowls · Made fresh</span>
-      <h1>Berry Bowld<span class="stop">.</span></h1>
-      <p class="sub">A thick açaí base, fresh-cut fruit, and house granola — built when you order it, not before.</p>
-      <div class="cta-row">
-        <a class="btn" href="/event" target="_blank" rel="noopener">Take our survey</a>
-        <a class="quiet-link" href="#contact">Get in touch ↓</a>
+      <div class="hero-inner">
+        <div class="hero-text">
+          <span class="eyebrow">Açaí bowls · Made fresh</span>
+          <h1>Berry Bowld<span class="stop">.</span></h1>
+          <p class="sub">A thick açaí base, fresh-cut fruit, and house granola — built when you order it, not before.</p>
+          <div class="cta-row">
+            <a class="btn" href="/event" target="_blank" rel="noopener">Take our survey</a>
+            <a class="quiet-link" href="#contact">Get in touch ↓</a>
+          </div>
+        </div>
+        <div class="hero-logo"><img src="/img/logo.png" alt="Berry Bowld logo — an açaí bowl served in a banana" /></div>
       </div>
     </div>
 
